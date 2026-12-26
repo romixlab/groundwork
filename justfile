@@ -7,6 +7,9 @@ export NEXTEST_TEST_THREADS := if jobs != "" { jobs } else { env_var_or_default(
 # x86-64 has fused multiply-add only when asked for; aarch64 always has it
 fused := if arch() == "x86_64" { "-C target-cpu=x86-64-v3" } else { "" }
 
+# quoted, since the path has backslashes on Windows
+just := quote(just_executable())
+
 # List all recipes
 default:
     @just --list
@@ -14,7 +17,7 @@ default:
 # The tests. `just test`: all of them. `just test --changed`: only the crates changed against main and their dependents
 # (all of them where `changedtests` is not installed).
 test *flags:
-    {{ if flags == "--changed" { "if command -v changedtests >/dev/null; then changedtests run; else " + just_executable() + " test-all; fi" } else { just_executable() + " test-all " + flags } }}
+    {{ if flags == "--changed" { "if command -v changedtests >/dev/null; then changedtests run; else " + just + " test-all; fi" } else { just + " test-all " + flags } }}
 
 # Every test, then the doctests
 test-all *args:

@@ -33,10 +33,12 @@ jobs:
       # the tool versions that `spl tools needed` lists
       - uses: taiki-e/install-action@v2
         with:
-          tool: just,cargo-nextest,cargo-deny@0.21.0,cargo-machete@0.10.1,typos@1.52.2,taplo@0.10.0
+          tool: just,cargo-nextest,cargo-deny@0.21.0,cargo-semver-checks@0.51.0,cargo-machete@0.10.1,typos@1.52.2,taplo@0.10.0
       # spl, the command of spirit_level, stays in ~/.cargo/bin through the cache of the toolchain action
       - name: Install spl
         run: spl --version | grep -qF "spl 0.22.1" || cargo install --force --locked --git https://github.com/romixlab/spirit_level --tag v0.22.1 spirit_level_cli
+      # the commit lints compare with main, which the checkout has only as origin/main
+      - run: git rev-parse -q --verify main || git branch main origin/main
       - run: just lint
 
   test:
