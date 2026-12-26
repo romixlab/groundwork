@@ -15,3 +15,4 @@ licence = "MIT OR Apache-2.0"
 # unsafe: the square root instruction of the processor, in src/sqrt.rs and nowhere else.
 # licence: the sine and cosine are copied from the libm crate, which is under the MIT license.
 gw_math = { layer = "numerics", deps = [], no_std = true, wasm = true, deterministic = true, unsafe = true, licence = "(MIT OR Apache-2.0) AND MIT" }
+gw_spatial = { layer = "numerics", deps = [], no_std = true, wasm = true, deterministic = true }

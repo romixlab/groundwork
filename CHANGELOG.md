@@ -13,3 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - gw_math: `sqrt`, correctly rounded, without `std` (MATH-2).
 - gw_math: `Vec2` and `Vec3` for `f64` and `f32` (MATH-3).
 - gw_math: `UnitQuaternion` and `Mat3` for `f64` and `f32` (MATH-4).
+- gw_spatial: `SpatialIndex`, a static index over `Aabb` boxes with `i32` or `i64` coordinates (SPAT-1).
+- gw_spatial: `meeting` finds every item whose box meets a box (SPAT-2).
+- gw_spatial: `within` finds every item within a distance, with exact squared distances (SPAT-3).
+- gw_spatial: `nearest` and `nearest_within` find the nearest items; lower ids win ties (SPAT-4).
+- gw_spatial: `Budget` limits each query to a number of node visits (SPAT-5).
+- gw_spatial: `walk` leads a `Visitor` through the tree, for rays, zones, and other questions (SPAT-6).
+- gw_spatial: `rebuild` and the `_into` queries reuse memory instead of allocating (SPAT-7).
