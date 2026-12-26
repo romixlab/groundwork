@@ -1,0 +1,78 @@
+name: CI
+
+# Lint on one runner, and the tests on every platform that is promised equal bits: the golden tests are the point of
+# this repository. A session or feature branch is run by hand (workflow_dispatch) or through its pull request.
+
+on:
+  push:
+    branches: [next]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # spl reads the commits since the default branch
+          fetch-depth: 0
+      # the toolchain, its components and its targets come from rust-toolchain.toml
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      # the tool versions that `spl tools needed` lists
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just,cargo-nextest,cargo-deny@0.21.0,cargo-machete@0.10.1,typos@1.52.2,taplo@0.10.0
+      # spl, the command of spirit_level, stays in ~/.cargo/bin through the cache of the toolchain action
+      - name: Install spl
+        run: spl --version | grep -qF "spl 0.22.1" || cargo install --force --locked --git https://github.com/romixlab/spirit_level --tag v0.22.1 spirit_level_cli
+      - run: just lint
+
+  test:
+    name: test on ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      # a difference between platforms is only seen when all of them finish
+      fail-fast: false
+      matrix:
+        include:
+          - { name: x86-64 Linux, runner: ubuntu-latest }
+          - { name: aarch64 Linux, runner: ubuntu-24.04-arm }
+          - { name: aarch64 macOS, runner: macos-latest }
+          - { name: x86-64 Windows, runner: windows-latest }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just,cargo-nextest
+      # a debug build, then a release build: the optimiser must not change a bit
+      - run: just test
+      - run: cargo nextest run --workspace --release
+      - if: runner.os == 'Linux'
+        run: just contraction
+
+  wasm:
+    name: build and test on wasm32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: just,cargo-nextest,wasmtime
+      - run: just wasm

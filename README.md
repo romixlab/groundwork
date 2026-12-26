@@ -1,5 +1,8 @@
 # groundwork
 
+[![CI](https://github.com/romixlab/groundwork/actions/workflows/ci.yml/badge.svg?branch=next)](https://github.com/romixlab/groundwork/actions/workflows/ci.yml)
+[![spirit level](.github/spl-badge.svg)](https://spl.vhrd.tech/tiers/big/)
+
 Mathematics and physics in Rust that give the same bits on every computer.
 
 The crates are small and neutral. They know nothing about the program that uses them. Each one is named `gw_*` and belongs to one of two layers: `numerics` (numbers, geometry, solvers) or `physics` (laws and property data).
@@ -13,6 +16,16 @@ The crates are small and neutral. They know nothing about the program that uses 
 - **No panic on input.** Input that cannot be used gives a typed error.
 - **Few dependencies.** No C libraries, no build scripts, and default features off. Crates that only hold types are `no_std` with `alloc`.
 - **Units in types.** Physical quantities carry their unit in the type.
+
+## Crates
+
+<!-- spirit-level:crates -->
+| Crate | Layer | Description |
+|---|---|---|
+| [`gw_math`](crates/numerics/gw_math) | numerics | Sine, cosine, square root, vectors, unit quaternions and 3x3 matrices with the same bits on every computer |
+<!-- /spirit-level:crates -->
+
+`CONTRIBUTING.md` says which tool checks which rule. `FEATURES.md` says what is done and what is planned.
 
 ## License
 

@@ -1,0 +1,17 @@
+# The crate map: the layers, what each may depend on, and what each crate promises. `spl check` holds the real crate
+# graph to it. A new crate goes here first, then into crates/<layer>/<crate>.
+
+[layers.numerics]
+desc = "Numbers, geometry and solvers, without a physical law"
+allow = ["numerics"]
+licence = "MIT OR Apache-2.0"
+
+[layers.physics]
+desc = "Physical laws and property data, on top of numerics"
+allow = ["numerics", "physics"]
+licence = "MIT OR Apache-2.0"
+
+[crates]
+# unsafe: the square root instruction of the processor, in src/sqrt.rs and nowhere else.
+# licence: the sine and cosine are copied from the libm crate, which is under the MIT license.
+gw_math = { layer = "numerics", deps = [], no_std = true, wasm = true, deterministic = true, unsafe = true, licence = "(MIT OR Apache-2.0) AND MIT" }
