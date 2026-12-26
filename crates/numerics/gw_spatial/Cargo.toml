@@ -1,0 +1,20 @@
+[package]
+name = "gw_spatial"
+description = "A static index over boxes with whole-number coordinates: what meets a box, what is near it, and what is nearest"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+readme = "README.md"
+publish = false
+
+[lib]
+doctest = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true

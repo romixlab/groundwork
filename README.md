@@ -23,6 +23,7 @@ The crates are small and neutral. They know nothing about the program that uses 
 | Crate | Layer | Description |
 |---|---|---|
 | [`gw_math`](crates/numerics/gw_math) | numerics | Sine, cosine, square root, vectors, unit quaternions and 3x3 matrices with the same bits on every computer |
+| [`gw_spatial`](crates/numerics/gw_spatial) | numerics | A static index over boxes with whole-number coordinates: what meets a box, what is near it, and what is nearest |
 <!-- /spirit-level:crates -->
 
 `CONTRIBUTING.md` says which tool checks which rule. `FEATURES.md` says what is done and what is planned.

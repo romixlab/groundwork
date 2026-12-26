@@ -5,3 +5,7 @@ version = 4
 [[package]]
 name = "gw_math"
 version = "0.1.0"
+
+[[package]]
+name = "gw_spatial"
+version = "0.1.0"

@@ -15,3 +15,13 @@ Each feature has an id that is never renumbered or reused. The status is done, i
 - done `MATH-3 vectors` `Vec2` and `Vec3` for `f64` and `f32`.
 - done `MATH-4 rotations` `UnitQuaternion` and `Mat3` for `f64` and `f32`.
 - planned `MATH-5 more-functions` Frozen `atan2`, `exp`, `ln`, and `pow`.
+
+## SPAT: gw_spatial
+
+- done `SPAT-1 box-index` A static index over boxes with `i32` or `i64` coordinates and one to three axes.
+- done `SPAT-2 meeting` Every item whose box meets a box, by id.
+- done `SPAT-3 within-distance` Every item within a distance of a box or a point, with exact squared distances.
+- done `SPAT-4 nearest` The nearest items to a box or a point, also within a distance.
+- done `SPAT-5 work-budget` A budget of node visits for every query, with a typed error when it is spent.
+- done `SPAT-6 walk` A walk through the tree led by a visitor from outside, under the same budget.
+- done `SPAT-7 reuse` Rebuilding and asking again without allocating.
