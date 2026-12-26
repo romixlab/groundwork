@@ -6,6 +6,7 @@ Each feature has an id that is never renumbered or reused. The status is done, i
 
 - done `INFRA-1 workspace` A Cargo workspace with two layers, `numerics` and `physics`, held to the crate map in `crates.toml`.
 - done `INFRA-2 rule-checks` The rules of the README as checks of Clippy, cargo-deny, and spirit_level (CONTRIBUTING.md).
+- in progress `INFRA-3 platforms` The tests on x86-64 and aarch64 Linux, macOS, Windows, and WebAssembly at GitHub.
 
 ## MATH: gw_math
 
