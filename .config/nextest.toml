@@ -1,0 +1,10 @@
+# cargo nextest, run by `just test`.
+[profile.default]
+fail-fast = false
+failure-output = "final"
+status-level = "fail"
+
+# These tests measure something, and their output is the result.
+[[profile.default.overrides]]
+filter = "test(/^platform::/) | test(/^accuracy::/)"
+success-output = "final"

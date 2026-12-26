@@ -1,0 +1,153 @@
+[workspace]
+resolver = "3"
+members = ["crates/numerics/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+repository = "https://github.com/romixlab/groundwork"
+
+[workspace.dependencies]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+# manifest hygiene: feature names, wildcard versions
+cargo = { level = "warn", priority = -1 }
+# the stricter idioms; the opt-outs below are the ones that are noise for most code
+pedantic = { level = "warn", priority = -1 }
+# #[expect] fails once the lint stops firing, so an exception cannot outlive its cause
+allow_attributes = "warn"
+# `as_ptr() as *mut` writes through a shared borrow: undefined behaviour
+as_ptr_cast_mut = "deny"
+# agents grow functions branch by branch; a tangled one is split
+cognitive_complexity = "warn"
+# debugging output left behind
+dbg_macro = "warn"
+# a debug_assert! that calls a &mut method makes debug and release builds behave differently
+debug_assert_with_mut_call = "warn"
+# process::exit skips every destructor; main returns instead
+exit = "warn"
+# a From that can panic is a TryFrom
+fallible_impl_from = "warn"
+# comparing a float to a constant exactly is almost always a bug
+float_cmp_const = "warn"
+# `.get(i).unwrap()` is indexing with a worse message: index, or handle the None
+get_unwrap = "warn"
+# an ignored test says why, or nobody knows when it may run again
+ignore_without_reason = "warn"
+# hypot, ln_1p and friends are more precise than the formula written out
+imprecise_flops = "warn"
+# a loop that never ends returns `!`, so the hang is a type, not a surprise
+infinite_loop = "warn"
+# iteration over a hash map changes order from run to run; random-state-hash reports the type
+iter_over_hash_type = "warn"
+# an include_bytes! of a large file fills the flash unseen
+large_include_file = "warn"
+# a large frame overflows a small stack with no guard page
+large_stack_frames = "warn"
+# `let _ =` on a must_use value drops an error unseen
+let_underscore_must_use = "warn"
+# a float literal that does not fit its type silently becomes another number
+lossy_float_literal = "warn"
+# `map_err(|_| ...)` throws the cause away; wrap it as the source
+map_err_ignore = "warn"
+# forget leaks the value and skips Drop; ManuallyDrop says it on purpose
+mem_forget = "warn"
+# agents leave debugging prints behind
+print_stderr = "warn"
+# agents leave debugging prints behind
+print_stdout = "warn"
+# one module layout, mod.rs, across the workspace
+self_named_module_files = "warn"
+# to_owned says what happens: a copy of a borrowed str
+str_to_string = "warn"
+# no stop-gaps: a todo!() is a panic waiting in shipped code
+todo = "warn"
+# agents write long doc summaries; the first paragraph is one short sentence
+too_long_first_doc_paragraph = "warn"
+# firmware is full of unsafe; every block says in a SAFETY: comment why it is sound
+undocumented_unsafe_blocks = "deny"
+# no stop-gaps: an unimplemented!() is a panic waiting in shipped code
+unimplemented = "warn"
+# a # Safety section on a safe function sends readers looking for a contract that is not there
+unnecessary_safety_doc = "deny"
+# a panic says what failed (expect with a message), or the error is returned
+unwrap_used = "warn"
+# Self follows a rename
+use_self = "warn"
+# clone_into reads backwards
+assigning_clones = "allow"
+# keywords and categories matter only for published crates; package-description covers the rest
+cargo_common_metadata = "allow"
+# a widening `as` cast loses nothing, and From is longer for no gain
+cast_lossless = "allow"
+# too noisy: most casts are of values known to fit
+cast_possible_truncation = "allow"
+# too noisy: integer to float for display and statistics is the common case
+cast_precision_loss = "allow"
+# too noisy: most casts are of values known to be non-negative
+cast_sign_loss = "allow"
+# Default::default() is clear where the type is written beside it
+default_trait_access = "allow"
+# exact float comparisons are usually intended; float_cmp_const stays on in big
+float_cmp = "allow"
+# a BuildHasher type parameter on public functions is not worth it
+implicit_hasher = "allow"
+# #[inline(always)] is written where it was measured
+inline_always = "allow"
+# a helper item next to its only use reads better
+items_after_statements = "allow"
+# r, g, b and x, y, z are fine
+many_single_char_names = "allow"
+# `.map(f).unwrap_or(x)` often reads better than map_or
+map_unwrap_or = "allow"
+# the error type documents its cases
+missing_errors_doc = "allow"
+# too noisy: most panics are invariants, not inputs
+missing_panics_doc = "allow"
+# spl's duplicate-versions checks this, with a reasoned allow list
+multiple_crate_versions = "allow"
+# thousands of hits; must_use goes where ignoring the value is a bug
+must_use_candidate = "allow"
+# r#"..."# keeps a string editable when a quote is added
+needless_raw_string_hashes = "allow"
+# a closure is often clearer than a path to a method
+redundant_closure_for_method_calls = "allow"
+# thousands of hits on builders
+return_self_not_must_use = "allow"
+# too many false positives: encoder and encoded are different things
+similar_names = "allow"
+# a struct of flags is often just that
+struct_excessive_bools = "allow"
+# a field named after its struct is often the clearest name
+struct_field_names = "allow"
+# spl's function-lines measures function length, with a limit per crate and expiring exceptions
+too_many_lines = "allow"
+# passing small Copy types by reference is harmless
+trivially_copy_pass_by_ref = "allow"
+# paths printed with {:?} quote themselves, which helps with spaces
+unnecessary_debug_formatting = "allow"
+# addresses and magic numbers are written as their sources write them
+unreadable_literal = "allow"
+# an underscore binding used in one cfg is common
+used_underscore_binding = "allow"
+
+[profile.dev]
+debug = false
+split-debuginfo = "unpacked"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.test]
+split-debuginfo = "unpacked"
+
+# `just install` and `just deploy` builds: release, incremental, no LTO
+[profile.deploy]
+inherits = "release"
+incremental = true
+lto = false

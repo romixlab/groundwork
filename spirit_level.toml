@@ -1,0 +1,7 @@
+# spirit_level (`spl check`, run by `just lint`). The crate map is crates.toml.
+extends = ["big", "ai"]
+map-file = "crates.toml"
+
+[lints.float-determinism]
+replacement = "gw_math"
+reason = "the elementary functions with frozen bits are in gw_math"
