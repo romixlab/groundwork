@@ -7,5 +7,12 @@ name = "gw_math"
 version = "0.2.0"
 
 [[package]]
+name = "gw_matrix"
+version = "0.2.0"
+dependencies = [
+ "gw_math",
+]
+
+[[package]]
 name = "gw_spatial"
 version = "0.2.0"

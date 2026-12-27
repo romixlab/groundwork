@@ -9,6 +9,7 @@ rust-version = "1.100"
 repository = "https://github.com/romixlab/groundwork"
 
 [workspace.dependencies]
+gw_math = { path = "crates/numerics/gw_math", default-features = false }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
