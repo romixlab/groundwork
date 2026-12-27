@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
 ### Added
 
 - gw_matrix: `VectorViewMut`, a vector with a stride in the memory of the caller (MATRIX-1).
