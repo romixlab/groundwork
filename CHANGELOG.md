@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- gw_matrix: `VectorViewMut`, a vector with a stride in the memory of the caller (MATRIX-1).
+- gw_matrix: `Envelope` factorises and solves sparse symmetric positive definite systems without allocating (MATRIX-2).
+- gw_matrix: `Envelope::of_graph` finds the places of the entries, and `add` refuses all others (MATRIX-3).
+- gw_matrix: `reverse_cuthill_mckee` orders a graph so that its envelope is small (MATRIX-4).
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

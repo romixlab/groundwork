@@ -10,13 +10,8 @@ use core::fmt;
 pub enum MatrixError {
     /// The size needs more numbers than one slice can hold.
     TooLarge,
-    /// The stride is shorter than a row, so the rows would overlap.
-    StrideTooShort {
-        /// The distance between the starts of two rows.
-        stride: usize,
-        /// The columns of a row.
-        columns: usize,
-    },
+    /// The stride of a vector is zero, so all its numbers would be one.
+    ZeroStride,
     /// A slice is shorter than what it has to hold.
     TooShort {
         /// The least length.
@@ -69,9 +64,7 @@ impl fmt::Display for MatrixError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::TooLarge => f.write_str("the size needs more numbers than one slice can hold"),
-            Self::StrideTooShort { stride, columns } => {
-                write!(f, "a stride of {stride} is shorter than a row of {columns} columns")
-            }
+            Self::ZeroStride => f.write_str("the stride of a vector is zero"),
             Self::TooShort { needed, given } => write!(f, "a length of {given} is less than the {needed} needed"),
             Self::WrongLength { needed, given } => write!(f, "a length of {given} was given where {needed} fits"),
             Self::BrokenGraph { node } => write!(f, "the neighbours of node {node} are not a list of nodes"),

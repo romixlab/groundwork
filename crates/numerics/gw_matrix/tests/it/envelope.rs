@@ -3,7 +3,7 @@
 use crate::reference;
 use crate::sequence::Sequence;
 use crate::systems::{Edges, Matrix, Rows, solve};
-use gw_matrix::{Envelope, MatrixError, MatrixViewMut, Order, VectorViewMut};
+use gw_matrix::{Envelope, MatrixError, Order, VectorViewMut};
 
 /// Compares every number of the factor and the solution with the textbook method.
 ///
@@ -76,8 +76,8 @@ fn a_column_of_a_matrix_is_solved_in_place() {
     let envelope = Envelope::new(&[0, 1, 3, 5], None).unwrap();
     let factor = [2.0, 1.0, 2.0, 1.0, 2.0];
     let mut numbers = [-1.0, 6.0, -1.0, 9.0, -1.0, 7.0];
-    let mut matrix = MatrixViewMut::new(&mut numbers, 3, 2).unwrap();
-    envelope.solve(&factor, &mut matrix.column_mut(1).unwrap()).unwrap();
+    let mut column = VectorViewMut::with_stride(&mut numbers[1..], 3, 2).unwrap();
+    envelope.solve(&factor, &mut column).unwrap();
     assert_eq!(numbers, [-1.0, 1.0, -1.0, 1.0, -1.0, 1.0]);
 }
 

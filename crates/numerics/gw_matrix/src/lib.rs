@@ -1,8 +1,7 @@
 //! Solves sparse symmetric positive definite systems in the memory of the caller.
 //!
 //! The matrix is stored by rows, each from its first entry to the diagonal ([`Envelope`]), and is replaced by its
-//! Cholesky factor. [`reverse_cuthill_mckee`] finds an order of the rows that keeps those rows short. [`MatrixView`] and
-//! [`VectorView`] give a slice rows, columns, and a stride at run time.
+//! Cholesky factor. [`reverse_cuthill_mckee`] finds an order of the rows that keeps those rows short.
 //!
 //! ```
 //! use gw_matrix::{Envelope, Graph, VectorViewMut, reverse_cuthill_mckee};
@@ -33,15 +32,15 @@
 //!
 //! # What is in the crate
 //!
-//! - **Views** of matrices and vectors: [`MatrixView`], [`MatrixViewMut`], [`VectorView`], [`VectorViewMut`].
 //! - **The envelope factorisation:** [`Envelope::of_graph`] finds the places, [`Envelope::add`] fills them,
 //!   [`Envelope::factor`] factorises, and [`Envelope::solve`] solves.
 //! - **The order:** [`reverse_cuthill_mckee`]. It is apart from the factorisation, so a caller can keep an order or bring
 //!   another one ([`Order::new`]).
+//! - **A vector with a stride:** [`VectorViewMut`], so a solve can work in a column of a larger matrix.
 //!
 //! # What is not in the crate
 //!
-//! - Factorisations of dense matrices, LU, QR, and eigenvalues. The views are shaped to serve them.
+//! - Dense matrices. There is no type for them yet, and no dense Cholesky, LU, or QR factorisation or eigenvalues.
 //! - Matrices that are symmetric but not positive definite. They end with [`MatrixError::UnusablePivot`].
 //! - Regularisation. A caller that wants a larger diagonal adds it with [`Envelope::add`], where it can be seen.
 //! - Orders for graphs with wide levels, such as nested dissection. The envelope suits chains and narrow bands.
@@ -89,13 +88,13 @@ mod envelope;
 mod error;
 mod graph;
 mod order;
-mod view;
+mod vector;
 
 pub use envelope::Envelope;
 pub use error::MatrixError;
 pub use graph::Graph;
 pub use order::{FAR_END_ROUNDS, Order, reverse_cuthill_mckee};
-pub use view::{MatrixView, MatrixViewMut, VectorView, VectorViewMut, matrix_len};
+pub use vector::VectorViewMut;
 
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]

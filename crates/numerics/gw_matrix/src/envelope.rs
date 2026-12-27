@@ -3,7 +3,7 @@
 use crate::error::{MatrixError, NUMBERS_MAX, check_length};
 use crate::graph::Graph;
 use crate::order::Order;
-use crate::view::VectorViewMut;
+use crate::vector::VectorViewMut;
 use gw_math::sqrt;
 
 /// Which entries of a symmetric matrix are stored, and where.

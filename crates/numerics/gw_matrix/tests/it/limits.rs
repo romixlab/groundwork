@@ -1,22 +1,6 @@
 //! Input that cannot be used gives a typed error.
 
-use gw_matrix::{Envelope, Graph, MatrixError, VectorViewMut, matrix_len, reverse_cuthill_mckee};
-
-#[test]
-fn sizes_are_counted_without_overflow() {
-    assert_eq!(matrix_len(3, 4, 6), Ok(16));
-    assert_eq!(matrix_len(0, 4, 6), Ok(0));
-    assert_eq!(matrix_len(usize::MAX, 0, 6), Ok(0));
-    assert_eq!(
-        matrix_len(3, 4, 3),
-        Err(MatrixError::StrideTooShort { stride: 3, columns: 4 })
-    );
-    let most = isize::MAX as usize / 8;
-    assert_eq!(matrix_len(1, most, most), Ok(most));
-    for (rows, columns) in [(1, most + 1), (usize::MAX, 2), (2, usize::MAX), (usize::MAX, 1)] {
-        assert_eq!(matrix_len(rows, columns, columns), Err(MatrixError::TooLarge));
-    }
-}
+use gw_matrix::{Envelope, Graph, MatrixError, VectorViewMut, reverse_cuthill_mckee};
 
 #[test]
 fn broken_graphs_are_refused() {

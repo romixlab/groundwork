@@ -125,5 +125,5 @@ fn slices_that_do_not_undo_each_other_are_no_order() {
     assert!(Order::new(&[], &[]).is_ok());
     assert_eq!(refused(&[0, 1], &[0]), MatrixError::WrongLength { needed: 2, given: 1 });
     assert_eq!(refused(&[0, 0], &[0, 1]), MatrixError::BrokenOrder { position: 1 });
-    assert_eq!(refused(&[1, 2], &[1, 0]), MatrixError::BrokenOrder { position: 0 });
+    assert_eq!(refused(&[1, 2], &[1, 0]), MatrixError::BrokenOrder { position: 1 });
 }

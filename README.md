@@ -23,6 +23,7 @@ The crates are small and neutral. They know nothing about the program that uses 
 | Crate | Layer | Description |
 |---|---|---|
 | [`gw_math`](crates/numerics/gw_math) | numerics | Sine, cosine, square root, vectors, unit quaternions and 3x3 matrices with the same bits on every computer |
+| [`gw_matrix`](crates/numerics/gw_matrix) | numerics | Cholesky factorisation of sparse symmetric matrices by rows and the order that keeps it small, without allocation |
 | [`gw_spatial`](crates/numerics/gw_spatial) | numerics | A static index over boxes with whole-number coordinates: what meets a box, what is near it, and what is nearest |
 <!-- /spirit-level:crates -->
 

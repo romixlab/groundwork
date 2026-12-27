@@ -1,6 +1,6 @@
 [package]
 name = "gw_matrix"
-description = "Cholesky factorisation of sparse symmetric matrices by rows, the order that keeps it small, and matrix views, without allocation"
+description = "Cholesky factorisation of sparse symmetric matrices by rows and the order that keeps it small, without allocation"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
