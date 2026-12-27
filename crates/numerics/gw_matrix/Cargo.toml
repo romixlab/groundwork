@@ -1,0 +1,23 @@
+[package]
+name = "gw_matrix"
+description = "Cholesky factorisation of sparse symmetric matrices by rows and the order that keeps it small, without allocation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT OR Apache-2.0"
+repository.workspace = true
+readme = "README.md"
+publish = false
+
+[lib]
+doctest = true
+
+[dependencies]
+gw_math.workspace = true
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[lints]
+workspace = true

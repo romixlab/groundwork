@@ -16,6 +16,13 @@ Each feature has an id that is never renumbered or reused. The status is done, i
 - done `MATH-4 rotations` `UnitQuaternion` and `Mat3` for `f64` and `f32`.
 - planned `MATH-5 more-functions` Frozen `atan2`, `exp`, `ln`, and `pow`.
 
+## MATRIX: gw_matrix
+
+- done `MATRIX-1 strided-vector` A vector over the memory of the caller, with length and stride at run time.
+- done `MATRIX-2 envelope-cholesky` Cholesky factorisation and solves of a sparse matrix stored by rows, without allocation.
+- done `MATRIX-3 envelope-places` The smallest envelope of a graph, with a checked size, and entries added by row and column.
+- done `MATRIX-4 cuthill-mckee` The reverse Cuthill-McKee order of a graph, as one fixed function of it.
+
 ## SPAT: gw_spatial
 
 - done `SPAT-1 box-index` A static index over boxes with `i32` or `i64` coordinates and one to three axes.
