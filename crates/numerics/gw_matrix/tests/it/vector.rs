@@ -29,13 +29,15 @@ fn a_slice_is_a_vector() {
 
 #[test]
 fn length_and_stride_are_checked() {
-    let refused =
-        |len, stride| VectorViewMut::with_stride(&mut NUMBERS.clone(), len, stride).map(|vector| vector.len());
-    assert_eq!(refused(0, 5), Ok(0));
-    assert_eq!(refused(8, 1), Ok(8));
-    assert_eq!(refused(2, 7), Ok(2));
-    assert_eq!(refused(2, 8), Err(MatrixError::TooShort { needed: 9, given: 8 }));
-    assert_eq!(refused(2, 0), Err(MatrixError::ZeroStride));
-    assert_eq!(refused(3, usize::MAX), Err(MatrixError::TooLarge));
-    assert_eq!(refused(2, usize::MAX), Err(MatrixError::TooLarge));
+    let built = |len, stride| {
+        let mut data = NUMBERS;
+        VectorViewMut::with_stride(&mut data, len, stride).map(|vector| vector.len())
+    };
+    assert_eq!(built(0, 5), Ok(0));
+    assert_eq!(built(8, 1), Ok(8));
+    assert_eq!(built(2, 7), Ok(2));
+    assert_eq!(built(2, 8), Err(MatrixError::TooShort { needed: 9, given: 8 }));
+    assert_eq!(built(2, 0), Err(MatrixError::ZeroStride));
+    assert_eq!(built(3, usize::MAX), Err(MatrixError::TooLarge));
+    assert_eq!(built(2, usize::MAX), Err(MatrixError::TooLarge));
 }
